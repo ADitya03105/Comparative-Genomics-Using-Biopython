@@ -1,112 +1,180 @@
 # Comparative Genomic Analysis Using Biopython
 
-A reproducible comparative-genomics workflow for *Escherichia coli* K-12 MG1655 and *Salmonella enterica* serovar Typhimurium LT2. The project uses Biopython to retrieve annotated GenBank records from NCBI and compare genome composition, annotation features, coding sequences, codon usage, protein composition, 16S rRNA and selected protein sequences.
+A comparative genomics project analysing *Escherichia coli* K-12 MG1655 and *Salmonella enterica* serovar Typhimurium LT2 using Python and Biopython.
 
-## Organisms and reference accessions
+The workflow retrieves annotated genome records from NCBI and compares genome composition, gene annotations, coding sequences, codon usage, amino acid composition, 16S rRNA sequences and protein conservation.
 
-| Organism | Reference accession |
-|---|---|
-| *Escherichia coli* K-12 MG1655 | `NC_000913.3` |
-| *Salmonella enterica* serovar Typhimurium LT2 | `NC_003197.2` |
+## Project Overview
 
-## Analyses included
+The objective of this project is to examine genomic similarities and differences between two closely related bacterial model organisms through sequence analysis and computational biology.
 
-1. Retrieve GenBank records from NCBI Entrez.
-2. Calculate genome length, nucleotide counts, GC content and AT content.
-3. Calculate whole-genome GC skew.
-4. Count annotated genes, CDS, tRNA, rRNA and ncRNA features; summarize gene strand distribution.
-5. Compare annotated gene-symbol sets.
-6. Calculate CDS length statistics and CDS GC content.
-7. Count codon usage from extracted CDS sequences.
-8. Summarize annotated protein lengths and amino-acid composition.
-9. Extract annotated 16S rRNA features and perform global pairwise alignment.
-10. Match proteins by shared gene symbols and perform global pairwise alignments.
-11. Export a comparative summary.
+## Organisms and Reference Genomes
 
-## Key results from the original Colab run
+| Organism | Strain | NCBI Accession |
+|---|---|---|
+| *Escherichia coli* | K-12 MG1655 | NC_000913.3 |
+| *Salmonella enterica* | Typhimurium LT2 | NC_003197.2 |
 
-These values are transcribed from the supplied notebook execution and should be regenerated with the script before being treated as a fresh run.
+Genome records are retrieved directly from the NCBI database using Entrez.
 
-| Measure | *E. coli* | *Salmonella* |
+## Analysis Workflow
+
+The project consists of 11 analytical stages:
+
+1. **Genome Retrieval:** Download annotated GenBank records using NCBI Entrez.
+2. **Genome Composition:** Calculate genome length, nucleotide frequencies, GC content and AT content.
+3. **GC Skew:** Examine whole-genome GC skew.
+4. **Gene Annotation:** Compare genes, CDS, tRNA, rRNA, ncRNA and strand distribution.
+5. **Gene Name Overlap:** Identify shared and organism-specific annotated gene names.
+6. **CDS Analysis:** Calculate coding sequence lengths and GC content.
+7. **Codon Usage:** Determine codon frequencies and codons per 1,000 codons.
+8. **Protein Composition:** Analyse protein lengths and amino acid composition.
+9. **16S rRNA Alignment:** Extract 16S rRNA sequences and perform global alignment.
+10. **Protein Comparison:** Match proteins using shared gene symbols and perform pairwise alignments.
+11. **Comparative Summary:** Compile the genomic and protein-level findings.
+
+## Key Results
+
+The following values are from the original Google Colab analysis.
+
+### 1. Genome Composition
+
+| Parameter | *E. coli* | *Salmonella* |
 |---|---:|---:|
 | Genome length | 4,641,652 bp | 4,857,450 bp |
 | GC content | 50.79% | 52.22% |
-| Annotated genes | 4,651 | 4,608 |
-| CDS features | 4,318 | 4,452 |
-| tRNA features | 86 | 85 |
-| rRNA features | 22 | 22 |
+| AT content | 49.21% | 47.78% |
+| GC skew | -0.0011 | -0.0001 |
 
-Additional results from the supplied run:
-- 2,370 shared annotated gene names.
-- 16S rRNA sequence identity: 98.17% over 1,529 aligned, non-gap positions.
-- 2,253 shared protein-associated gene symbols were compared.
-- Mean protein identity across the reported aligned blocks: 89.36%.
+*Salmonella* had a larger genome and a higher GC content in this comparison.
 
-## Important interpretation notes
+### 2. Gene Annotation
 
-- Shared gene symbols are a convenient matching key, not proof of one-to-one orthology. Gene symbols can be absent, duplicated or used differently between annotations.
-- The protein comparison code retains one CDS translation per gene symbol (the last encountered feature for a repeated symbol). It is exploratory, not a formal orthology analysis.
-- The reported sequence identity is calculated only across aligned blocks and excludes unaligned regions and gaps. It is not full-length sequence coverage.
-- Whole-genome GC skew is a genome-wide summary and does not by itself locate the replication origin.
-- Codons are counted in triplets from each extracted CDS. Depending on the annotated CDS sequence, terminal stop codons may be included.
-- Annotation counts depend on the GenBank records and their annotation versions.
+| Feature | *E. coli* | *Salmonella* |
+|---|---:|---:|
+| Genes | 4,651 | 4,608 |
+| CDS | 4,318 | 4,452 |
+| tRNA | 86 | 85 |
+| rRNA | 22 | 22 |
+| ncRNA | 108 | 9 |
 
-## Requirements
+### 3. Gene Name Comparison
 
-- Python 3.9 or later
+- Common annotated gene names: 2,370
+- *E. coli*-specific gene names: 2,280
+- *Salmonella*-specific gene names: 973
+
+### 4. Coding Sequence Analysis
+
+| Parameter | *E. coli* | *Salmonella* |
+|---|---:|---:|
+| Average CDS length | 932.58 bp | 948.05 bp |
+| Median CDS length | 825 bp | 825 bp |
+| CDS GC content | 51.90% | 53.33% |
+
+### 5. 16S rRNA Sequence Comparison
+
+| Parameter | Result |
+|---|---:|
+| *E. coli* 16S rRNA length | 1,542 bp |
+| *Salmonella* 16S rRNA length | 1,544 bp |
+| Identical aligned positions | 1,501 |
+| Compared aligned positions | 1,529 |
+| Sequence identity | 98.17% |
+
+Sequence identity was calculated over aligned positions, excluding gap positions.
+
+### 6. Protein Sequence Comparison
+
+A total of 2,253 protein comparisons were performed using shared protein-associated gene symbols.
+
+| Parameter | Result |
+|---|---:|
+| Average sequence identity | 89.36% |
+| Median sequence identity | 91.44% |
+| Highest identity | 100% |
+| Lowest identity | 41.77% |
+| Highly conserved (≥90%) | 1,310 |
+| Moderately conserved (70–89.99%) | 857 |
+| Less conserved (<70%) | 86 |
+
+These comparisons describe sequence similarity among matched proteins; shared gene symbols do not independently establish one-to-one orthology.
+
+## Technologies and Libraries
+
+- Python
 - Biopython
-- pandas
-- matplotlib
+- NCBI Entrez
+- GenBank
+- Pairwise sequence alignment
+- Matplotlib
+- Pandas
+- NumPy
 
-Install dependencies:
-
-```bash
-python -m pip install -r requirements.txt
-```
-
-## Run the analysis
-
-From the repository root:
-
-```bash
-python src/comparative_genomics.py
-```
-
-The script asks for an email address for NCBI Entrez. Enter an address you can use for NCBI requests. The address is supplied at runtime and is not stored in the source code.
-
-The script requires an internet connection to retrieve the GenBank records. It writes CSV tables to `results/` and figures to `results/figures/`.
-
-## Repository layout
+## Repository Structure
 
 ```text
 Comparative-Genomics-Using-Biopython/
-├── README.md
+│
+├── comparative_genomics.py
+├── comparative_genomics_biopython.ipynb
+├── methodology.md
+├── DATA_SOURCES.md
 ├── requirements.txt
 ├── .gitignore
-├── notebooks/
-│   └── comparative_genomics_biopython.ipynb
-├── src/
-│   └── comparative_genomics.py
-├── data/
-│   └── sequences/
-│       └── README.md
-├── results/
-│   └── figures/
-│       └── .gitkeep
-└── docs/
-    └── methodology.md
+└── README.md
 ```
 
-## Data source
+## Installation and Execution
 
-NCBI Nucleotide database / GenBank:
-- https://www.ncbi.nlm.nih.gov/nuccore/NC_000913.3
-- https://www.ncbi.nlm.nih.gov/nuccore/NC_003197.2
+Clone the repository:
 
-## Reproducibility
+```bash
+git clone https://github.com/ADitya03105/Comparative-Genomics-Using-Biopython.git
+cd Comparative-Genomics-Using-Biopython
+```
 
-The original notebook is included with its code cells and without saved outputs. Run it in Google Colab or Jupyter after installing the dependencies and entering an NCBI Entrez email address. The standalone Python script is configured to save figures and CSV outputs.
+Install the dependencies:
 
-## License
+```bash
+pip install -r requirements.txt
+```
 
-No license has been selected yet. Add a license only after deciding how you want others to reuse this work.
+Run the Python script:
+
+```bash
+python comparative_genomics.py
+```
+
+Alternatively, open the Jupyter notebook in Google Colab and execute the analysis cells.
+
+An active internet connection is required to retrieve genome records from NCBI. Provide a valid email address when prompted by the Entrez workflow.
+
+## Data Sources
+
+NCBI Reference Sequence Database:
+
+- *E. coli* K-12 MG1655: NC_000913.3
+- *Salmonella* Typhimurium LT2: NC_003197.2
+
+See [DATA_SOURCES.md](DATA_SOURCES.md) for additional information.
+
+## Project Scope and Limitations
+
+- The analysis uses annotated reference genomes rather than a population-level genomic dataset.
+- Gene comparisons rely on annotated gene symbols.
+- Protein sequence identity depends on the selected global alignment method.
+- Whole-genome GC skew alone cannot identify the replication origin.
+- Results should be regenerated against the retrieved NCBI records when reproducing the workflow.
+
+## Author
+
+**Aditya Sharma**
+
+B.Tech Biotechnology
+
+GitHub: [ADitya03105](https://github.com/ADitya03105)
+
+---
+
+This project was developed as a practical application of Python-based bioinformatics and comparative genomic analysis.
